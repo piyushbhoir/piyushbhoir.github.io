@@ -1,0 +1,16 @@
+{
+  "name": "Piyush Bhoir",
+  "intro": "I’m Piyush — an aspiring software engineer, curious about technology and focused on building useful things. I enjoy learning how systems work and turning ideas into practical projects.",
+  "about": "I'm a computer engineering student interested in software development, AI and thoughtful digital experiences. I believe the best way to learn is to build, experiment, make mistakes and improve the next version.",
+  "currentFocus": "Strengthening fundamentals and building projects",
+  "education": "Computer Engineering · B.Tech",
+  "location": "India",
+  "nowTitle": "Learning by building.",
+  "nowDescription": "Exploring software development, strengthening programming fundamentals and experimenting with AI-powered tools. This section is where the latest focus will live.",
+  "email": "hello@example.com",
+  "skills": ["Python", "C", "JavaScript", "HTML & CSS", "Git", "GitHub", "AI / LLMs"],
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/piyushbhoir" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+  ]
+}

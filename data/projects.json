@@ -1,0 +1,18 @@
+[
+  {
+    "name": "JARVIS — Desktop AI Assistant",
+    "description": "A desktop AI assistant experiment focused on tool use, workspace operations and a practical developer workflow. Add a link and refine this description when you publish the project.",
+    "year": "2026",
+    "tags": ["Python", "PySide6", "LLM APIs"],
+    "url": "https://github.com/piyushbhoir",
+    "visible": true
+  },
+  {
+    "name": "Your next project",
+    "description": "Replace this card with a project you're proud of. Explain what it does, why you built it and what you learned.",
+    "year": "2027",
+    "tags": ["Add stack", "Add tools"],
+    "url": "",
+    "visible": false
+  }
+]
