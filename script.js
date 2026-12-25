@@ -127,3 +127,47 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 }));
 
 init();
+
+// Visual life: scroll progress, pointer parallax, ripples and soft spotlights
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const progress = document.createElement('div');
+progress.className = 'scroll-progress';
+progress.setAttribute('aria-hidden', 'true');
+document.body.append(progress);
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+// Delegated, so cards rendered later from JSON are covered too
+document.addEventListener('pointermove', event => {
+  const panel = event.target.closest('.project-card, .now-panel, .contact-section');
+  if (panel) {
+    const box = panel.getBoundingClientRect();
+    panel.style.setProperty('--x', `${event.clientX - box.left}px`);
+    panel.style.setProperty('--y', `${event.clientY - box.top}px`);
+  }
+  if (calm.matches || event.pointerType === 'touch') return;
+  const x = event.clientX / window.innerWidth - 0.5;
+  const y = event.clientY / window.innerHeight - 0.5;
+  document.querySelectorAll('.fluid').forEach(blob => {
+    const depth = parseFloat(getComputedStyle(blob).getPropertyValue('--d')) || 0;
+    blob.style.setProperty('--mx', `${x * depth}px`);
+    blob.style.setProperty('--my', `${y * depth}px`);
+  });
+});
+
+const art = document.querySelector('.hero-art');
+art?.addEventListener('click', event => {
+  const box = art.getBoundingClientRect();
+  const ring = document.createElement('span');
+  ring.className = 'ripple';
+  ring.style.left = `${event.clientX - box.left}px`;
+  ring.style.top = `${event.clientY - box.top}px`;
+  art.append(ring);
+  ring.addEventListener('animationend', () => ring.remove());
+});
