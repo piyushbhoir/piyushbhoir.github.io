@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Web Audio Synthesizer & HiDPI Waveform Scope
+   Web Audio Synthesizer & HiDPI OLED Waveform Scope
    Powers the interactive keycaps (P-I-Y-U-S-H), melody demo & UI click ticks.
    ========================================================================== */
 
@@ -23,6 +23,7 @@ window.PortfolioSynth = (() => {
 
   let ctx = null;
   let analyser = null;
+  let compressor = null;
   let dataArray = null;
   let master = null;
   let enabled = true;
@@ -38,12 +39,23 @@ window.PortfolioSynth = (() => {
       if (!AudioCtx) return null;
       ctx = new AudioCtx();
       master = ctx.createGain();
-      master.gain.value = 0.72;
+      master.gain.value = 0.68;
+
+      // Soft limiter so rapid chords/mashing never clip
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-10, ctx.currentTime);
+      compressor.knee.setValueAtTime(18, ctx.currentTime);
+      compressor.ratio.setValueAtTime(6, ctx.currentTime);
+      compressor.attack.setValueAtTime(0.004, ctx.currentTime);
+      compressor.release.setValueAtTime(0.12, ctx.currentTime);
+
       analyser = ctx.createAnalyser();
       analyser.fftSize = 512;
       analyser.smoothingTimeConstant = 0.82;
       dataArray = new Uint8Array(analyser.fftSize);
-      master.connect(analyser);
+
+      master.connect(compressor);
+      compressor.connect(analyser);
       analyser.connect(ctx.destination);
     }
     if (ctx.state === "suspended") {
@@ -103,12 +115,12 @@ window.PortfolioSynth = (() => {
     const g = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(760, now);
-    osc.frequency.exponentialRampToValueAtTime(340, now + 0.035);
-    g.gain.setValueAtTime(0.035, now);
-    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.04);
+    osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+    g.gain.setValueAtTime(0.032, now);
+    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.038);
     osc.connect(g).connect(master);
     osc.start(now);
-    osc.stop(now + 0.045);
+    osc.stop(now + 0.042);
   }
 
   function attachScope(canvas) {
@@ -123,7 +135,7 @@ window.PortfolioSynth = (() => {
     if (!scopeCanvas || !scopeCtx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = scopeCanvas.clientWidth || 300;
-    const h = scopeCanvas.clientHeight || 52;
+    const h = scopeCanvas.clientHeight || 58;
     scopeCanvas.width = Math.round(w * dpr);
     scopeCanvas.height = Math.round(h * dpr);
     scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -133,36 +145,60 @@ window.PortfolioSynth = (() => {
   function getScopeColors() {
     const styles = getComputedStyle(document.documentElement);
     return {
-      line: styles.getPropertyValue("--term-prompt").trim() || "#ff7a45",
-      grid: "rgba(244, 238, 230, 0.14)",
-      glow: "rgba(255, 122, 69, 0.35)"
+      line: styles.getPropertyValue("--term-prompt").trim() || "#ff8c5a",
+      accent2: styles.getPropertyValue("--term-warn").trim() || "#ffd166",
+      grid: styles.getPropertyValue("--term-grid").trim() || "rgba(243, 237, 228, 0.1)",
+      glow: styles.getPropertyValue("--term-glow").trim() || "rgba(255, 140, 90, 0.36)"
     };
   }
 
-  function drawIdleWave() {
-    if (!scopeCanvas || !scopeCtx) return;
-    const w = scopeCanvas.clientWidth || 300;
-    const h = scopeCanvas.clientHeight || 52;
-    const { grid, line } = getScopeColors();
-
-    scopeCtx.clearRect(0, 0, w, h);
-
-    // Subtle centerline
+  function drawGraticule(w, h, grid) {
     scopeCtx.strokeStyle = grid;
     scopeCtx.lineWidth = 1;
+
+    // Horizontal centerline
     scopeCtx.beginPath();
     scopeCtx.moveTo(0, h / 2);
     scopeCtx.lineTo(w, h / 2);
     scopeCtx.stroke();
 
-    // Gentle flat signal line
+    // Subtle vertical division ticks
+    const step = w / 8;
+    scopeCtx.globalAlpha = 0.6;
+    for (let i = 1; i < 8; i++) {
+      const x = Math.round(i * step) + 0.5;
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(x, h / 2 - 5);
+      scopeCtx.lineTo(x, h / 2 + 5);
+      scopeCtx.stroke();
+    }
+    scopeCtx.globalAlpha = 1;
+  }
+
+  function drawIdleWave() {
+    if (!scopeCanvas || !scopeCtx) return;
+    const w = scopeCanvas.clientWidth || 300;
+    const h = scopeCanvas.clientHeight || 58;
+    const { grid, line } = getScopeColors();
+
+    scopeCtx.clearRect(0, 0, w, h);
+    drawGraticule(w, h, grid);
+
+    // Gentle flat signal baseline
     scopeCtx.strokeStyle = line;
-    scopeCtx.globalAlpha = 0.5;
-    scopeCtx.lineWidth = 2;
+    scopeCtx.globalAlpha = 0.48;
+    scopeCtx.lineWidth = 1.75;
     scopeCtx.beginPath();
     scopeCtx.moveTo(14, h / 2);
     scopeCtx.lineTo(w - 14, h / 2);
     scopeCtx.stroke();
+
+    // Subtle center dot indicator
+    scopeCtx.fillStyle = line;
+    scopeCtx.globalAlpha = 0.7;
+    scopeCtx.beginPath();
+    scopeCtx.arc(w / 2, h / 2, 2.2, 0, Math.PI * 2);
+    scopeCtx.fill();
     scopeCtx.globalAlpha = 1;
   }
 
@@ -172,8 +208,8 @@ window.PortfolioSynth = (() => {
 
     const draw = () => {
       const w = scopeCanvas.clientWidth || 300;
-      const h = scopeCanvas.clientHeight || 52;
-      const { grid, line, glow } = getScopeColors();
+      const h = scopeCanvas.clientHeight || 58;
+      const { grid, line, accent2, glow } = getScopeColors();
 
       analyser.getByteTimeDomainData(dataArray);
 
@@ -184,30 +220,27 @@ window.PortfolioSynth = (() => {
       }
 
       scopeCtx.clearRect(0, 0, w, h);
+      drawGraticule(w, h, grid);
 
-      // Centerline
-      scopeCtx.strokeStyle = grid;
-      scopeCtx.lineWidth = 1;
-      scopeCtx.beginPath();
-      scopeCtx.moveTo(0, h / 2);
-      scopeCtx.lineTo(w, h / 2);
-      scopeCtx.stroke();
+      const grad = scopeCtx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, line);
+      grad.addColorStop(0.5, accent2);
+      grad.addColorStop(1, line);
 
-      // Active waveform
       scopeCtx.save();
-      scopeCtx.strokeStyle = line;
+      scopeCtx.strokeStyle = grad;
       scopeCtx.lineWidth = 2;
       scopeCtx.lineJoin = "round";
       scopeCtx.lineCap = "round";
       scopeCtx.shadowColor = glow;
-      scopeCtx.shadowBlur = 10;
+      scopeCtx.shadowBlur = 12;
       scopeCtx.beginPath();
 
       const slice = w / (dataArray.length - 1);
       for (let i = 0; i < dataArray.length; i++) {
         const v = (dataArray[i] - 128) / 128;
         const x = i * slice;
-        const y = h / 2 + v * (h * 0.85);
+        const y = h / 2 + v * (h * 0.86);
         if (i === 0) scopeCtx.moveTo(x, y);
         else scopeCtx.lineTo(x, y);
       }
@@ -216,7 +249,7 @@ window.PortfolioSynth = (() => {
 
       if (maxAmp < 1.2) {
         quietFrames += 1;
-        if (quietFrames > 18) {
+        if (quietFrames > 20) {
           rafId = null;
           drawIdleWave();
           return;

@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Piyush Bhoir — Computer Engineering Student</title>
-  <meta name="description" content="Personal portfolio of Piyush Bhoir, a first-year computer engineering student in Maharashtra interested in software, automation and music.">
+  <meta name="description" content="Personal portfolio of Piyush Bhoir, a first-year Computer Engineering student at DBIT in Mumbai interested in software development and AI.">
+  <link rel="canonical" href="https://piyushbhoir.github.io/">
   <meta property="og:title" content="Piyush Bhoir — Portfolio">
   <meta property="og:description" content="I learn by building. Small, useful things first, then bigger ones.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+  <meta property="og:url" content="https://piyushbhoir.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Piyush Bhoir — Portfolio">
+  <meta name="twitter:description" content="First-year Computer Engineering student at DBIT in Mumbai interested in software development and AI.">
+  <meta name="theme-color" id="themeColorMeta" content="#faf7f2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318120e'/%3E%3Crect x='4' y='52' width='56' height='8' rx='4' fill='%23c93f0e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23faf7f2'%3EPB%3C/text%3E%3C/svg%3E">
 
   <!-- Zero-FOUC Theme Initialization -->
@@ -19,6 +23,8 @@
         const saved = localStorage.getItem("piyush-portfolio-theme");
         const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        const meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", dark ? "#110f0d" : "#faf7f2");
       } catch {
         document.documentElement.setAttribute("data-theme", "light");
       }
@@ -40,7 +46,7 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Sticky Translucent Header -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#hero" aria-label="Piyush Bhoir home">
         <span class="brand-mark" aria-hidden="true">PB</span>
@@ -58,18 +64,18 @@
 
       <div class="header-actions">
         <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="cmd-label">Commands</span>
-          <kbd class="kbd">⌘K</kbd>
+          <kbd class="kbd" data-kbd-mod>⌘K</kbd>
         </button>
 
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
 
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -92,57 +98,81 @@
 
       <div class="container hero-inner">
         <div>
-          <div class="hero-status-row">
-            <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="heroStatus">Fresh starter · Learning in public</span></span>
+          <div class="hero-status-row hero-enter" style="--enter-delay: 0ms">
+            <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="heroStatus">First-year · Building my foundations</span></span>
             <span class="status-pill clock-pill" id="localClock">IST</span>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title hero-enter" style="--enter-delay: 60ms">
             <span id="heroFirst">Piyush</span><br>
             <span class="accent-word" id="heroLast">Bhoir</span>
           </h1>
 
-          <p class="hero-role" aria-live="polite">
+          <p class="hero-role hero-enter" style="--enter-delay: 120ms" aria-live="polite">
+            <span class="role-prefix" aria-hidden="true">&gt;</span>
             <span id="roleText">Computer engineering student</span>
             <span class="role-cursor" aria-hidden="true"></span>
           </p>
 
-          <p class="hero-intro" id="heroIntro">
+          <p class="hero-intro hero-enter" style="--enter-delay: 170ms" id="heroIntro">
             I learn by building. Small, useful things first, then bigger ones.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-magnetic" href="#terminal">Try the terminal ↓</a>
-            <a class="btn btn-secondary btn-magnetic" href="https://github.com/piyushbhoir" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <div class="hero-actions hero-enter" style="--enter-delay: 220ms">
+            <a class="btn btn-primary btn-magnetic" href="#terminal">
+              <span>Try the terminal</span>
+              <svg class="ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a class="btn btn-secondary btn-magnetic" href="https://github.com/piyushbhoir" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub</span>
+              <svg class="ico-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
           </div>
 
-          <p class="hero-hint">
+          <p class="hero-hint hero-enter" style="--enter-delay: 280ms">
             <span>Tip: type</span>
-            <kbd class="kbd">P</kbd><kbd class="kbd">I</kbd><kbd class="kbd">Y</kbd><kbd class="kbd">U</kbd><kbd class="kbd">S</kbd><kbd class="kbd">H</kbd>
+            <span class="kbd-group"><kbd class="kbd">P</kbd><kbd class="kbd">I</kbd><kbd class="kbd">Y</kbd><kbd class="kbd">U</kbd><kbd class="kbd">S</kbd><kbd class="kbd">H</kbd></span>
             <span>or press</span>
-            <kbd class="kbd">1</kbd>–<kbd class="kbd">6</kbd>
+            <span class="kbd-group"><kbd class="kbd">1</kbd>–<kbd class="kbd">6</kbd></span>
             <span>to play the keycaps.</span>
           </p>
         </div>
 
         <!-- Tactile Keycap Synthesizer Deck -->
-        <div class="synth-deck" id="synthDeck" aria-label="Interactive keycap synthesizer">
+        <div class="synth-deck hero-enter" style="--enter-delay: 140ms" id="synthDeck" aria-label="Interactive keycap synthesizer">
+          <span class="synth-screw tl" aria-hidden="true"></span>
+          <span class="synth-screw tr" aria-hidden="true"></span>
+          <span class="synth-screw bl" aria-hidden="true"></span>
+          <span class="synth-screw br" aria-hidden="true"></span>
+
           <div class="synth-top">
-            <span class="synth-label">Keycap Synth · C Pentatonic</span>
+            <span class="synth-label">
+              <span class="synth-led" aria-hidden="true"></span>
+              <span>Keycap Synth · C Pentatonic</span>
+            </span>
             <span class="synth-note-readout" id="noteReadout" aria-live="polite">Ready</span>
           </div>
 
           <div class="keys-grid" id="keysGrid" role="group" aria-label="Playable keycaps spelling Piyush"></div>
 
           <div class="synth-scope-wrap" aria-hidden="true">
+            <span class="scope-tag">WAV · 512</span>
             <canvas class="synth-scope" id="synthScope"></canvas>
           </div>
 
           <div class="synth-controls">
             <div class="voice-switch" id="voiceSwitch" role="group" aria-label="Synthesizer voice"></div>
             <div class="synth-action-group">
-              <button class="chip-btn" id="melodyBtn" type="button">▶ Play</button>
-              <button class="chip-btn" id="soundToggle" type="button" aria-label="Toggle synthesizer sound">Sound: On</button>
+              <button class="chip-btn" id="melodyBtn" type="button">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span id="melodyLabel">Play</span>
+              </button>
+              <button class="chip-btn" id="soundToggle" type="button" aria-label="Mute synthesizer sound" aria-pressed="true">
+                <svg class="ico-sound-on" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <svg class="ico-sound-off" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                <span id="soundLabel">On</span>
+              </button>
             </div>
           </div>
         </div>
@@ -162,7 +192,7 @@
             <p class="section-eyebrow">01 / About</p>
             <h2 class="section-title">Curious by default.</h2>
           </div>
-          <p class="section-subtitle">Starting early, keeping things honest, and improving one small iteration at a time.</p>
+          <p class="section-subtitle">Interested in software engineering, AI and machine learning, web development, data science, FinTech, automation, and computer hardware.</p>
         </div>
 
         <div class="about-grid">
@@ -171,18 +201,21 @@
             <div class="facts-grid" id="factsGrid"></div>
           </div>
 
-          <aside class="spot-card now-card reveal" style="--reveal-delay:80ms">
+          <aside class="spot-card now-card reveal" style="--reveal-delay: 80ms">
             <div class="now-head">
               <span class="status-badge"><span class="pulse-dot" aria-hidden="true"></span>Now</span>
-              <span class="skill-cat">Day 1</span>
+              <span class="skill-cat">B.Tech · Year 1</span>
             </div>
-            <h3 id="nowTitle">Starting from square one.</h3>
+            <h3 id="nowTitle">Building the fundamentals.</h3>
             <p id="nowText"></p>
 
             <div class="idea-box">
               <div class="idea-box-top">
                 <span>Idea generator (not built yet)</span>
-                <button class="chip-btn" id="shuffleIdea" type="button">↻ Roll</button>
+                <button class="chip-btn" id="shuffleIdea" type="button">
+                  <svg id="shuffleIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>Roll</span>
+                </button>
               </div>
               <p class="idea-text" id="ideaText"></p>
               <span class="idea-tag" id="ideaTag"></span>
@@ -210,7 +243,7 @@
         </div>
 
         <div class="skills-layout reveal">
-          <div class="skills-grid" id="skillsGrid"></div>
+          <div class="skills-grid" id="skillsGrid" role="tabpanel" aria-label="Filtered skills"></div>
 
           <div class="spot-card skill-inspector" aria-live="polite">
             <div class="inspector-head">
@@ -220,8 +253,15 @@
             <p class="inspector-desc" id="inspectorDesc"></p>
             <div class="snippet-card">
               <div class="snippet-bar">
-                <span id="snippetFile">hello.py</span>
-                <button class="snippet-copy" id="snippetCopy" type="button">Copy</button>
+                <span class="snippet-file-meta">
+                  <span class="snippet-dot" aria-hidden="true"></span>
+                  <span id="snippetFile">hello.py</span>
+                </span>
+                <button class="snippet-copy" id="snippetCopy" type="button" aria-label="Copy code snippet">
+                  <svg class="ico-copy" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg class="ico-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span id="snippetCopyLabel">Copy</span>
+                </button>
               </div>
               <pre class="snippet-code"><code id="snippetCode"></code></pre>
             </div>
@@ -264,7 +304,7 @@
           <label class="terminal-input-row">
             <span class="term-prompt">piyush@portfolio:~$</span>
             <span class="sr-only">Terminal command input</span>
-            <input class="terminal-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help' and press Enter...">
+            <input class="terminal-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help' or 'ls' and press Enter...">
           </label>
           <div class="terminal-quick" id="termQuick" aria-label="Quick terminal commands"></div>
         </div>
@@ -294,7 +334,7 @@
         <div>
           <p class="footer-eyebrow">05 / Connect</p>
           <h2 class="footer-heading">Let's build <span>something.</span></h2>
-          <p class="footer-copy">Follow my progress on GitHub, press <kbd class="kbd" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#f4eee6">⌘K</kbd> anywhere to explore faster, or come back soon as the first projects ship.</p>
+          <p class="footer-copy">Follow my progress on GitHub, press <kbd class="kbd" data-kbd-mod>⌘K</kbd> anywhere to explore faster, or come back soon as the first projects ship.</p>
         </div>
         <div class="footer-actions" id="footerActions"></div>
       </div>
@@ -302,9 +342,13 @@
       <div class="footer-bottom">
         <div class="footer-meta">
           <span>© <span id="year"></span> <span data-full-name>Piyush Bhoir</span></span>
-          <span>Maharashtra, India</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Mumbai, Maharashtra, India</span>
         </div>
-        <button class="back-top" id="backToTop" type="button">Back to top ↑</button>
+        <button class="back-top" id="backToTop" type="button">
+          <span>Back to top</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
       </div>
     </div>
   </footer>
@@ -312,14 +356,14 @@
   <!-- Searchable Command Palette -->
   <dialog class="palette" id="commandPalette" aria-label="Command palette">
     <div class="palette-head">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="palette-input" id="paletteInput" type="text" placeholder="Search commands, jump to a section, play a synth..." aria-label="Search commands">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.55"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="palette-input" id="paletteInput" type="text" placeholder="Search commands, jump to a section, play a synth..." aria-label="Search commands" aria-controls="paletteList" autocomplete="off">
       <button class="palette-close" id="paletteClose" type="button">Esc</button>
     </div>
-    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-list" id="paletteList" role="listbox" aria-label="Available commands"></div>
     <div class="palette-foot">
       <span>↑↓ navigate · Enter run</span>
-      <span>Ctrl / ⌘ + K</span>
+      <span data-kbd-combo>Ctrl / ⌘ + K</span>
     </div>
   </dialog>
 

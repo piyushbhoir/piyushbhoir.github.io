@@ -1,21 +1,22 @@
 /* ==========================================================================
    Single Source of Truth — Edit this file to update your portfolio.
-   Everything stays honest and easy to extend as you build real projects.
+   Everything stays honest and easy to update as your skills grow.
    ========================================================================== */
 
 const SITE = {
   firstName: "Piyush",
   lastName: "Bhoir",
   role: "First-year computer engineering student",
-  location: "Maharashtra, India",
+  location: "Mumbai, Maharashtra, India",
   timezone: "Asia/Kolkata",
-  status: "Fresh starter · Learning in public",
-  intro: "I learn by building. Small, useful things first, then bigger ones.",
+  status: "First-year · Building my foundations",
+  intro:
+    "I'm building strong software foundations and exploring how AI, code, and modern tools can solve real problems.",
   about:
-    "I'm a first-year computer engineering student in Maharashtra, interested in software, automation and music. I experiment, break things and make the next version better.",
-  nowTitle: "Starting from square one.",
+    "I'm a first-year B.Tech Computer Engineering student at Don Bosco Institute of Technology (DBIT), Mumbai. I like understanding how systems work, exploring unfamiliar tools, and working through technical problems instead of stopping at surface answers.",
+  nowTitle: "Building the fundamentals.",
   nowText:
-    "Focused on core programming fundamentals right now. No published projects yet — this space will fill up as I ship my first real builds.",
+    "I'm practising C++ and Python while strengthening my HTML, CSS, and JavaScript skills. My current goal is to build a strong foundation, explore different areas of computer science, and prepare for meaningful internship opportunities.",
 
   // Links — leave "" to hide a button until it's ready
   github: "https://github.com/piyushbhoir",
@@ -25,8 +26,8 @@ const SITE = {
   // Rotating hero subtitle phrases
   rolePhrases: [
     "Computer engineering student",
-    "Learning Python, C & JavaScript",
-    "Into software, automation & music",
+    "Learning C++, Python & JavaScript",
+    "Exploring software & artificial intelligence",
     "Experimenting & iterating in public"
   ],
 
@@ -34,11 +35,11 @@ const SITE = {
   facts: [
     { label: "Stage", value: "First-year student" },
     { label: "Field", value: "Computer Engineering" },
-    { label: "Based in", value: "Maharashtra, India" },
-    { label: "Interests", value: "Software, automation & music" }
+    { label: "College", value: "Don Bosco Institute of Technology" },
+    { label: "Based in", value: "Mumbai, Maharashtra" }
   ],
 
-  // Skills — strictly the stack listed in the repo (content.js & PROFILE.md)
+  // Skills and tools — learning stages are stated honestly.
   skills: [
     {
       name: "Python",
@@ -51,14 +52,14 @@ const SITE = {
       code: `def greet(name):\n    return f"Hello, {name}! Keep building."\n\nprint(greet("Piyush"))`
     },
     {
-      name: "C",
-      abbr: "C",
+      name: "C++",
+      abbr: "C++",
       category: "Languages",
       focus: "Core fundamentals",
       description:
-        "Close to the hardware — ideal for understanding memory, pointers, loops, and how software actually executes beneath higher-level languages.",
-      file: "main.c",
-      code: `#include <stdio.h>\n\nint main(void) {\n    printf("Step 1: master the basics.\\n");\n    return 0;\n}`
+        "Currently learning structured programming, variables, loops, functions, classes, and the fundamentals of memory and problem solving.",
+      file: "main.cpp",
+      code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Keep learning and building.\\n";\n    return 0;\n}`
     },
     {
       name: "JavaScript",
@@ -109,18 +110,68 @@ const SITE = {
         "Where this site lives via GitHub Pages — a place to track progress, learn from others' code, and publish work as it grows.",
       file: "remote.sh",
       code: `git push origin main\n# live -> piyushbhoir.github.io`
+    },
+    {
+      name: "Visual Studio Code",
+      abbr: "VS",
+      category: "Tools",
+      focus: "Editing & debugging",
+      description:
+        "My primary code editor for writing, organising, debugging, and testing experiments across web and programming projects.",
+      file: "settings.json",
+      code: `{\n  "editor.formatOnSave": true,\n  "editor.tabSize": 2\n}`
+    },
+    {
+      name: "Windows",
+      abbr: "Win",
+      category: "Tools",
+      focus: "Development environment",
+      description:
+        "The operating system I use for local development, browser testing, Git workflows, and general technical experimentation.",
+      file: "README.txt",
+      code: `Development environment\n- VS Code\n- Git and GitHub\n- Browser developer tools`
+    },
+    {
+      name: "LLMs",
+      abbr: "AI",
+      category: "AI & Emerging",
+      focus: "Exploring AI-assisted workflows",
+      description:
+        "Exploring how large language models can help with research, debugging, documentation, and productive coding workflows while verifying their output independently.",
+      file: "prompt.md",
+      code: `Context:\n- State the goal clearly\n- Provide relevant constraints\n- Ask for a concise, verifiable result`
+    },
+    {
+      name: "Prompt Engineering",
+      abbr: "PE",
+      category: "AI & Emerging",
+      focus: "Clear human-AI communication",
+      description:
+        "Practising structured prompts that include context, constraints, examples, and validation criteria when working with AI tools.",
+      file: "prompt.txt",
+      code: `Act as a patient programming mentor.\nExplain the concept, show one small example,\nthen give me one problem to solve myself.`
+    },
+    {
+      name: "MCP",
+      abbr: "MCP",
+      category: "AI & Emerging",
+      focus: "Model context exploration",
+      description:
+        "Exploring the Model Context Protocol and how structured tools and context can connect AI systems with external capabilities.",
+      file: "notes.md",
+      code: `# Model Context Protocol\n- Learn what servers expose\n- Understand tool inputs\n- Validate every returned result`
     }
   ],
 
   // Random starter prompt generator (explicitly labeled as ideas, NOT built projects)
   ideaPrompts: [
     { idea: "A Python script that sorts messy Downloads folders by file type.", tag: "Python · Automation" },
-    { idea: "A minimal C number-guessing game with difficulty levels and high scores.", tag: "C · Fundamentals" },
+    { idea: "A C++ number-guessing game with difficulty levels and score tracking.", tag: "C++ · Fundamentals" },
     { idea: "A browser-based metronome with tap tempo using the Web Audio API.", tag: "JavaScript · Music" },
     { idea: "A tiny terminal countdown timer with a bell sound when time runs out.", tag: "Python · CLI" },
     { idea: "A keyboard chord finder that highlights keys pressed in real time.", tag: "HTML/CSS/JS · Music" },
     { idea: "A flashcard quiz runner that reads plain text Q&A files.", tag: "Python · Study tool" },
-    { idea: "A unit converter in C that teaches clean menu loops and functions.", tag: "C · Practice" }
+    { idea: "A unit converter in C++ that teaches clean menu loops and functions.", tag: "C++ · Practice" }
   ],
 
   // Journal / learning log — newest first
